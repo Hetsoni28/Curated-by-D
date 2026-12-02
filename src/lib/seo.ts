@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://curatedbyd.vercel.app";
 export const SITE_NAME = "CURATEDBY.D";
 export const SITE_TITLE = `${SITE_NAME} · Every Frame Tells a Story`;
 export const SITE_DESCRIPTION =
