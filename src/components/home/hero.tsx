@@ -6,7 +6,9 @@ import { useRef } from "react";
 
 import { FadeIn } from "@/components/motion/reveal";
 import { SanityImage } from "@/components/sanity/sanity-image";
-import { SanityVideo } from "@/components/sanity/sanity-video";
+import { ButtonArrow, buttonVariants } from "@/components/ui/button";
+import { BackgroundVideo } from "@/components/sanity/background-video";
+import { urlFor } from "@/sanity/lib/image";
 import type { SanityImg, VideoAsset } from "@/sanity/types";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,7 +16,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** Headline words rise in one by one; the last word is set in gold italic. */
 export function Headline({
   text,
-  className = "text-[clamp(3.75rem,17vw,13.5rem)] leading-[0.86] tracking-[-0.045em] md:text-[clamp(3.5rem,12.5vw,13.5rem)]",
+  className = "text-[clamp(3rem,16vw,13.5rem)] leading-[0.86] tracking-[-0.045em] md:text-[clamp(3.5rem,12.5vw,13.5rem)]",
 }: {
   text: string;
   className?: string;
@@ -23,7 +25,8 @@ export function Headline({
   // Break after the first half so the line lengths stay balanced at display size.
   const breakAt = Math.floor(words.length / 2);
   return (
-    <h1 aria-label={text} className={className}>
+    <h1 className={className}>
+      <span className="sr-only">{text}</span>
       <motion.span
         aria-hidden
         initial="hidden"
@@ -86,7 +89,11 @@ export function Hero({
       {/* Background footage, if any, under a scrim that keeps the type legible. */}
       <div className="absolute inset-0 -z-10">
         {video?.url ? (
-          <SanityVideo asset={video} autoPlay muted loop aria-hidden className="h-full w-full object-cover" />
+          <BackgroundVideo
+            video={video}
+            poster={image?.asset ? urlFor(image).width(1920).height(1080).fit("crop").url() : undefined}
+            focus={image?.hotspot ? `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%` : undefined}
+          />
         ) : image?.asset ? (
           <SanityImage
             image={image}
@@ -129,12 +136,10 @@ export function Hero({
           <FadeIn delay={0.8} className="flex items-center gap-8 md:col-span-7 md:justify-end">
             <Link
               href="/our-work"
-              className="group inline-flex h-14 items-center gap-4 bg-gold pr-6 pl-7 text-sm font-medium tracking-wide text-midnight transition-colors duration-500 hover:bg-ivory md:h-16 md:pr-7 md:pl-8"
+              className={buttonVariants({ variant: "gold", size: "lg" })}
             >
               Explore Work
-              <span aria-hidden className="transition-transform duration-500 ease-editorial group-hover:translate-x-1.5">
-                →
-              </span>
+              <ButtonArrow />
             </Link>
           </FadeIn>
         </div>

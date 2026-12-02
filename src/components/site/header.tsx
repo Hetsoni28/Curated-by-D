@@ -106,7 +106,7 @@ export function Header({ title, contact = {} }: { title: string; contact?: MenuC
         <Link
           href="/"
           className={cn(
-            "relative z-50 flex items-center gap-3 transition-colors duration-500",
+            "relative z-50 flex min-h-11 items-center gap-3 transition-colors duration-500",
             open && "text-ivory",
           )}
           aria-label={`${title}, home`}
@@ -125,7 +125,7 @@ export function Header({ title, contact = {} }: { title: string; contact?: MenuC
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "text-[0.8125rem] tracking-wide transition-colors duration-300",
+                      "inline-flex min-h-11 items-center text-[0.8125rem] tracking-wide transition-colors duration-300",
                       active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -175,7 +175,7 @@ export function HeaderFallback({ title }: { title: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-background">
       <div className="container-site flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex min-h-11 items-center gap-3">
           <BrandMark size={40} priority className="size-9 md:size-10" />
           <Wordmark name={title} goldTail className="text-[0.9rem] tracking-[0.2em] md:text-[0.95rem]" />
         </Link>

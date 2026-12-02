@@ -1,15 +1,21 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { BackgroundVideo } from "@/components/sanity/background-video";
 import { SanityImage } from "@/components/sanity/sanity-image";
+import { Wordmark } from "@/components/site/wordmark";
+import { urlFor } from "@/sanity/lib/image";
 import type { SanityImg, VideoAsset } from "@/sanity/types";
 
-import { FilmBackdrop, Letterbox } from "./film-backdrop";
 import { INTRO_KEY } from "./intro-bootstrap";
-import { Wordmark } from "@/components/site/wordmark";
+
+// Only needed while the intro plays, so returning visitors never download it.
+const FilmBackdrop = dynamic(() => import("./film-backdrop").then((m) => m.FilmBackdrop), { ssr: false });
+const Letterbox = dynamic(() => import("./film-backdrop").then((m) => m.Letterbox), { ssr: false });
 
 /*
  * "The Cut" — the welcome intro, told as an edit.
@@ -89,9 +95,10 @@ function RealBackground({ image, video }: { image?: SanityImg; video?: VideoAsse
       transition={{ duration: 4, ease: EASE, opacity: { duration: 1.2 } }}
     >
       {video?.url ? (
-        <video className="h-full w-full object-cover" autoPlay muted loop playsInline aria-hidden>
-          <source src={video.url} type={video.mimeType ?? "video/mp4"} />
-        </video>
+        <BackgroundVideo
+          video={video}
+          poster={image?.asset ? urlFor(image).width(1920).height(1200).fit("crop").url() : undefined}
+        />
       ) : (
         <SanityImage
           image={image!}
@@ -168,16 +175,35 @@ export function WelcomeIntro({
     return () => t.forEach(clearTimeout);
   }, [seen, go, open, cutCount]);
 
-  // Hold the page still and listen for Esc while the intro is up.
+  // While the intro is up: hold the page still, make everything behind it
+  // unreachable (inert) so Tab stays in the intro, move focus to "Skip intro",
+  // and listen for Esc. When it ends, focus moves to the main content.
+  const skipRef = useRef<HTMLButtonElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!active) return;
     const root = document.documentElement;
     root.style.overflow = "hidden";
+    const main = document.getElementById("main");
+    const pageSections = main
+      ? [...main.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.classList.contains("cbd-intro"))
+      : [contentRef.current];
+    const behind = [
+      ...pageSections,
+      document.querySelector("header"),
+      document.querySelector("footer"),
+      document.querySelector<HTMLElement>('a[href="#main"]'),
+    ].filter((el): el is HTMLElement => !!el);
+    behind.forEach((el) => el.setAttribute("inert", ""));
+    skipRef.current?.focus({ preventScroll: true });
+
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && open();
     window.addEventListener("keydown", onKey);
     return () => {
       root.style.overflow = "";
       window.removeEventListener("keydown", onKey);
+      behind.forEach((el) => el.removeAttribute("inert"));
+      document.getElementById("main")?.focus({ preventScroll: true });
     };
   }, [active, open]);
 
@@ -188,7 +214,9 @@ export function WelcomeIntro({
 
   return (
     <>
-      <div key={contentKey}>{children}</div>
+      <div key={contentKey} ref={contentRef}>
+        {children}
+      </div>
 
       {active && (
         <div
@@ -226,23 +254,24 @@ export function WelcomeIntro({
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              <span className="text-[0.6875rem] font-medium tracking-[0.28em] text-ivory/55 tabular-nums uppercase">
+              <span aria-hidden className="text-[0.6875rem] font-medium tracking-[0.28em] text-ivory/55 tabular-nums uppercase">
                 {phase === "brand" ? "Final cut" : cut >= 0 ? `Cut ${String(cut + 1).padStart(2, "0")}` : "Edit"}
               </span>
               <button
+                ref={skipRef}
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   open();
                 }}
-                className="text-[0.6875rem] font-medium tracking-[0.24em] text-ivory/60 uppercase transition-colors hover:text-ivory"
+                className="-mr-3 flex h-11 items-center px-3 text-[0.6875rem] font-medium tracking-[0.24em] text-ivory/75 uppercase transition-colors hover:text-ivory"
               >
                 Skip intro
               </button>
             </motion.div>
 
-            {/* Viewer: hard cuts between words, then the brand */}
-            <div className="relative flex flex-1 items-center justify-center px-5 text-center">
+            {/* Viewer: hard cuts between words, then the brand. Visual only; the dialog's label carries the text. */}
+            <div aria-hidden className="relative flex flex-1 items-center justify-center px-5 text-center">
               <AnimatePresence mode="popLayout" initial={false}>
                 {phase === "brand" || phase === "open" ? (
                   <motion.div
@@ -261,6 +290,7 @@ export function WelcomeIntro({
                       <Image
                         src="/brand/mark.webp"
                         alt=""
+                        unoptimized
                         width={112}
                         height={112}
                         priority
@@ -293,8 +323,9 @@ export function WelcomeIntro({
               </AnimatePresence>
             </div>
 
-            {/* Timeline */}
+            {/* Timeline (visual only) */}
             <motion.div
+              aria-hidden
               className="relative mx-auto mb-[max(1.75rem,env(safe-area-inset-bottom))] w-[min(90vw,58rem)]"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: phase === "brand" ? 0.35 : 1, y: 0 }}

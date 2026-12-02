@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
+import { ButtonArrow, buttonVariants } from "@/components/ui/button";
 
 import { isActive, NAV } from "./nav";
 
@@ -113,10 +114,10 @@ export function MobileMenu({
           <Link
             href="/contact"
             onClick={onNavigate}
-            className="flex h-14 w-full items-center justify-between bg-gold px-6 text-sm font-medium tracking-wide text-midnight active:bg-ivory"
+            className={buttonVariants({ variant: "gold", size: "lg", className: "w-full justify-between active:bg-ivory" })}
           >
             Start a project
-            <span aria-hidden>→</span>
+            <ButtonArrow />
           </Link>
         )}
 

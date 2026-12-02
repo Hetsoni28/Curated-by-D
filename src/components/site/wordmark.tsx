@@ -19,7 +19,7 @@ export function Wordmark({
   return (
     <span className={cn("font-sans font-medium whitespace-nowrap uppercase", className)}>
       {head}
-      {tail && <span className={goldTail ? "text-gold" : undefined}>{tail}</span>}
+      {tail && <span className={goldTail ? "text-gold-deep dark:text-gold" : undefined}>{tail}</span>}
     </span>
   );
 }

@@ -14,6 +14,7 @@ export function BrandMark({ size = 36, className, priority }: { size?: number; c
       width={size}
       height={size}
       priority={priority}
+      unoptimized
       className={cn("shrink-0 rounded-full", className)}
     />
   );

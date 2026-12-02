@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { FadeIn, MaskReveal, RevealText } from "@/components/motion/reveal";
 import { SanityImage } from "@/components/sanity/sanity-image";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { BrandLogo, Project } from "@/sanity/types";
 
@@ -74,7 +75,7 @@ export function ArrowLink({
   return (
     <Link
       href={href}
-      className={cn("group inline-flex items-center gap-3 text-sm tracking-wide", className)}
+      className={cn("group inline-flex min-h-11 items-center gap-3 text-sm tracking-wide", className)}
     >
       <span className="relative">
         {children}
@@ -84,15 +85,6 @@ export function ArrowLink({
         →
       </span>
     </Link>
-  );
-}
-
-/** Quiet placeholder shown while a section has no content in Sanity yet. */
-export function EmptyNote({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="border border-dashed border-border px-6 py-14 text-center">
-      <p className="label text-muted-foreground">{children}</p>
-    </div>
   );
 }
 
@@ -107,18 +99,21 @@ export function ProjectCard({
   aspect,
   sizes = "(min-width: 768px) 50vw, 100vw",
   priority,
+  onPlay,
 }: {
   project: Project;
   aspect?: string;
   sizes?: string;
   priority?: boolean;
+  /** When set (and the project has a video), shows a play button that calls it instead of navigating. */
+  onPlay?: (project: Project) => void;
 }) {
   const category = project.categories?.[0]?.title;
   const meta = [category, year(project.completedAt)].filter(Boolean);
   const portrait = project.orientation === "portrait";
 
   return (
-    <article className="group">
+    <article className="group relative">
       <Link href={`/our-work/${project.slug}`} className="block" aria-label={project.title}>
         <MaskReveal className={cn("relative bg-muted", aspect ?? thumbAspect(project))}>
           {project.coverImage?.asset && (
@@ -132,14 +127,17 @@ export function ProjectCard({
               className="h-full w-full object-cover transition-transform duration-[1.4s] ease-editorial group-hover:scale-[1.03]"
             />
           )}
-          {project.hasVideo && (
-            <span className="absolute bottom-4 left-4 flex items-center gap-2.5 bg-midnight/80 px-3 py-2 text-ivory">
-              <svg viewBox="0 0 24 24" className="size-3" aria-hidden>
-                <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
-              </svg>
-              <span className="label">{project.duration ?? "Film"}</span>
-            </span>
-          )}
+          <span className="absolute bottom-4 left-4 flex flex-wrap gap-2">
+            {project.hasVideo && (
+              <Badge variant="dark">
+                <svg viewBox="0 0 24 24" className="size-2.5" aria-hidden>
+                  <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+                </svg>
+                {project.duration ?? "Film"}
+              </Badge>
+            )}
+            {project.featured && <Badge variant="gold">Featured</Badge>}
+          </span>
         </MaskReveal>
         <div className="mt-4 flex items-baseline justify-between gap-4">
           <h3 className="text-2xl leading-tight decoration-gold decoration-1 underline-offset-4 group-hover:underline md:text-[1.75rem]">
@@ -155,6 +153,19 @@ export function ProjectCard({
           </p>
         )}
       </Link>
+
+      {onPlay && project.hasVideo && (
+        <button
+          type="button"
+          onClick={() => onPlay(project)}
+          aria-label={`Play ${project.title}`}
+          className="absolute top-4 right-4 flex size-14 items-center justify-center rounded-full bg-ivory text-midnight opacity-90 shadow-lg transition-[transform,opacity] duration-500 ease-editorial hover:scale-110 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+        >
+          <svg viewBox="0 0 24 24" className="ml-0.5 size-5" aria-hidden>
+            <path d="M7 4.5v15l12-7.5z" fill="currentColor" />
+          </svg>
+        </button>
+      )}
     </article>
   );
 }

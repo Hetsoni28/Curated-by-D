@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
+
 import { NAV } from "./nav";
 
 /** Shared layout for 404 and error screens. */
@@ -25,10 +27,7 @@ export function ErrorView({
 
       <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
         {action}
-        <Link
-          href="/"
-          className="inline-flex h-11 items-center bg-primary px-6 text-sm tracking-wide text-primary-foreground transition-colors hover:bg-primary/85"
-        >
+        <Link href="/" className={buttonVariants({ variant: "ink" })}>
           Back to home
         </Link>
       </div>
@@ -37,7 +36,7 @@ export function ErrorView({
         <ul className="flex flex-wrap gap-x-8 gap-y-3">
           {NAV.slice(1).map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="label text-muted-foreground transition-colors hover:text-foreground">
+              <Link href={item.href} className="label inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground">
                 {item.label}
               </Link>
             </li>

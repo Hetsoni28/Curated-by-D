@@ -27,14 +27,14 @@ export async function Footer({ settings }: { settings: Settings }) {
             {settings?.email ? (
               <a
                 href={`mailto:${settings.email}`}
-                className="mt-5 inline-block font-serif text-3xl break-all decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
+                className="mt-5 inline-flex min-h-11 items-center font-serif text-3xl break-all decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
               >
                 {settings.email}
               </a>
             ) : (
               <Link
                 href="/contact"
-                className="mt-5 inline-block font-serif text-3xl decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
+                className="mt-5 inline-flex min-h-11 items-center font-serif text-3xl decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
               >
                 Get in touch
               </Link>
@@ -43,10 +43,10 @@ export async function Footer({ settings }: { settings: Settings }) {
 
           <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
             <p className="label text-muted-foreground">Pages</p>
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-3">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-sm transition-colors hover:text-gold">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-gold">
                     {item.label}
                   </Link>
                 </li>
@@ -57,14 +57,14 @@ export async function Footer({ settings }: { settings: Settings }) {
           {socials.length > 0 && (
             <div className="md:col-span-2">
               <p className="label text-muted-foreground">Follow</p>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-3">
                 {socials.map((s, i) => (
                   <li key={s._key ?? i}>
                     <a
                       href={s.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-sm transition-colors hover:text-gold"
+                      className="inline-flex min-h-11 items-center text-sm transition-colors hover:text-gold"
                     >
                       {s.platform ?? s.url}
                     </a>
@@ -92,7 +92,7 @@ export async function Footer({ settings }: { settings: Settings }) {
               href="https://www.hntech.in/"
               target="_blank"
               rel="noopener"
-              className="text-foreground decoration-gold underline-offset-4 transition-colors hover:text-gold hover:underline"
+              className="text-foreground underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold hover:decoration-gold"
             >
               HN Tech
             </a>

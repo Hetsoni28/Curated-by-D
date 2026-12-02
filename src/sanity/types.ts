@@ -5,6 +5,8 @@ export type SanityImg = {
   alt?: string;
   caption?: string;
   hotspot?: { x: number; y: number };
+  /** Tiny blurred base64 preview from Sanity, shown while the image loads. */
+  lqip?: string | null;
 };
 
 export type VideoAsset = { url: string; mimeType?: string } | null;
@@ -75,6 +77,8 @@ export type Project = {
   duration?: string;
   orientation?: "landscape" | "portrait";
   hasVideo?: boolean;
+  /** Included by PROJECTS_QUERY and PROJECT_QUERY for in-place playback. */
+  video?: VideoAsset;
   coverImage?: SanityImg;
   categories?: CategoryRef[] | null;
 };
@@ -85,7 +89,6 @@ export type ProjectDetail = Project & {
   deliverable?: string;
   location?: string;
   description?: PortableTextBlock[];
-  video?: VideoAsset;
   gallery?: (SanityImg & { _key: string })[];
   videos?: { _id: string; title: string; thumbnail?: SanityImg; file?: VideoAsset }[] | null;
   related?: Project[];

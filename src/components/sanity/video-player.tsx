@@ -23,6 +23,7 @@ export function VideoPlayer({
   title,
   duration,
   orientation = "landscape",
+  autoStart = false,
   className,
 }: {
   video: VideoAsset;
@@ -30,9 +31,11 @@ export function VideoPlayer({
   title: string;
   duration?: string;
   orientation?: "landscape" | "portrait";
+  /** Start playing immediately (when the visitor already pressed play elsewhere). */
+  autoStart?: boolean;
   className?: string;
 }) {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(autoStart);
   const ref = useRef<HTMLVideoElement>(null);
   const portrait = orientation === "portrait";
   const poster = cover?.asset

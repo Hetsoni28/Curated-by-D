@@ -37,6 +37,7 @@ export const siteSettingsType = defineType({
       name: "heroImage",
       type: "image",
       group: "hero",
+      description: "Click the image and drag the circle (hotspot) onto the subject: that point stays in frame on phones and tablets.",
       options: { hotspot: true },
       fields: [{ name: "alt", type: "string", title: "Alt text" }],
     }),

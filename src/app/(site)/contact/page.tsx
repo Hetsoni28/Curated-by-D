@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 
 import { Marker } from "@/components/home/sections";
 import { FadeIn, RevealText } from "@/components/motion/reveal";
+import { CopyButton } from "@/components/site/copy-button";
 import { PageHero } from "@/components/site/page-hero";
-import { lowerFirst } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
+import { lowerFirst } from "@/lib/utils";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { CATEGORIES_QUERY, PROFILE_QUERY, SETTINGS_QUERY } from "@/sanity/lib/queries";
 import type { Category, Profile, Settings } from "@/sanity/types";
@@ -86,16 +87,19 @@ export default async function ContactPage() {
       />
 
       <section className="container-site py-20 md:py-32">
-        <div className="grid gap-16 md:grid-cols-12 md:gap-6">
-          <aside className="md:col-span-4">
-            <div className="md:sticky md:top-32">
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-6">
+          <aside className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
               <Marker n="01">Direct</Marker>
               {direct.length > 0 ? (
                 <ul className="mt-8 space-y-6">
                   {direct.map((d) => (
                     <li key={d.href}>
                       <FadeIn>
-                        <p className="label text-muted-foreground">{d.label}</p>
+                        <div className="flex items-baseline justify-between gap-4">
+                          <p className="label text-muted-foreground">{d.label}</p>
+                          {d.label === "Email" && <CopyButton value={d.text} />}
+                        </div>
                         <a
                           href={d.href}
                           target={d.href.startsWith("http") ? "_blank" : undefined}
@@ -127,7 +131,7 @@ export default async function ContactPage() {
             </div>
           </aside>
 
-          <div className="md:col-span-7 md:col-start-6">
+          <div className="lg:col-span-7 lg:col-start-6">
             <Marker n="02">Enquiry</Marker>
             <RevealText text="Start a project" className="mt-6 text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95]" />
             <FadeIn delay={0.15} className="mt-12">
@@ -140,12 +144,12 @@ export default async function ContactPage() {
       {faq.length > 0 && (
         <section className="bg-secondary">
           <div className="container-site py-20 md:py-32">
-            <div className="grid gap-12 md:grid-cols-12 md:gap-6">
-              <div className="md:col-span-4">
+            <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
+              <div className="lg:col-span-4">
                 <Marker n="03">Questions</Marker>
                 <RevealText text="Good to know" className="mt-6 text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95]" />
               </div>
-              <FadeIn className="md:col-span-7 md:col-start-6">
+              <FadeIn className="lg:col-span-7 lg:col-start-6">
                 <Faq items={faq} />
               </FadeIn>
             </div>

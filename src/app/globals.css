@@ -12,6 +12,7 @@
   --color-midnight: var(--brand-midnight);
   --color-ivory: var(--brand-ivory);
   --color-gold: var(--brand-gold);
+  --color-gold-deep: var(--brand-gold-deep);
   --font-heading: var(--font-source-serif);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -57,6 +58,7 @@
   --brand-midnight: #08090b; /* Midnight Black */
   --brand-ivory: #f5f3ef; /* Pure White */
   --brand-gold: #ffc900; /* Vibrant Golden Yellow, use with midnight text only */
+  --brand-gold-deep: #7a5e00; /* gold for text on light backgrounds (5.5:1 on ivory) */
 
   --background: var(--brand-ivory);
   --foreground: var(--brand-midnight);
@@ -146,6 +148,20 @@
   p {
     text-wrap: pretty;
   }
+  /* Keyboard focus: a clear gold ring on everything focusable (not shown for mouse clicks). */
+  :focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 3px;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline-offset: 6px;
+  }
+  /* Elements that are focused programmatically (e.g. <main> after the intro) show no ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
   ::selection {
     background: var(--brand-gold);
     color: var(--brand-midnight);
@@ -210,4 +226,11 @@
 /* Welcome intro: hidden before paint for visitors who've already seen it. */
 [data-intro-seen] .cbd-intro {
   display: none;
+}
+
+/* <Skeleton> shimmer */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }

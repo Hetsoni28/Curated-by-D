@@ -7,6 +7,8 @@ import { FadeIn, MaskReveal, RevealText } from "@/components/motion/reveal";
 import { SanityImage } from "@/components/sanity/sanity-image";
 import { VideoPlayer } from "@/components/sanity/video-player";
 import { ArrowLink, ProjectCard } from "@/components/site/blocks";
+import { Badge } from "@/components/ui/badge";
+import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { pageMetadata } from "@/lib/seo";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
@@ -75,16 +77,25 @@ export default async function ProjectPage({ params }: PageProps<"/our-work/[slug
     <article>
       {/* Title */}
       <header className="container-site pt-12 pb-10 md:pt-20 md:pb-14">
-        <FadeIn className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link href="/our-work" className="label text-muted-foreground transition-colors hover:text-foreground">
-            Our Work
-          </Link>
-          <span className="rule w-8 text-gold" />
-          {project.categories?.map((c) => (
-            <span key={c.slug} className="label">
-              {c.title}
-            </span>
-          ))}
+        <FadeIn className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Our Work", href: "/our-work" },
+              { label: project.title },
+            ]}
+          />
+          {project.categories && project.categories.length > 0 && (
+            <ul className="flex flex-wrap gap-2" aria-label="Categories">
+              {project.categories.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/our-work?category=${c.slug}`} className="inline-flex min-h-11 items-center">
+                    <Badge className="transition-colors hover:border-gold hover:text-foreground">{c.title}</Badge>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </FadeIn>
         <RevealText
           as="h1"

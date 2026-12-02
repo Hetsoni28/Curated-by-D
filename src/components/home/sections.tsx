@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FadeIn, RevealText } from "@/components/motion/reveal";
 import { SanityImage } from "@/components/sanity/sanity-image";
 import { VideoPlayer } from "@/components/sanity/video-player";
+import { ButtonArrow, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { BrandLogo, Category, Profile, Settings } from "@/sanity/types";
 
@@ -380,12 +381,10 @@ export function CallToAction({
           <FadeIn delay={0.2}>
             <Link
               href="/contact"
-              className="group inline-flex h-14 items-center gap-4 bg-midnight pr-6 pl-7 text-sm font-medium tracking-wide text-ivory transition-colors duration-500 hover:bg-midnight/85 md:h-16 md:pr-7 md:pl-8"
+              className={buttonVariants({ variant: "ink", size: "lg", className: "bg-midnight text-ivory hover:bg-midnight/85" })}
             >
               Start a project
-              <span aria-hidden className="transition-transform duration-500 ease-editorial group-hover:translate-x-1.5">
-                →
-              </span>
+              <ButtonArrow />
             </Link>
           </FadeIn>
           {(location || availability) && (

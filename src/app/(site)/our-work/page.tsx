@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { CallToAction, CreditsSection, Marker } from "@/components/home/sections";
 import { FadeIn } from "@/components/motion/reveal";
 import { HeroStats, PageHero } from "@/components/site/page-hero";
+import { ButtonArrow, buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/seo";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { CATEGORIES_QUERY, PROFILE_QUERY, PROJECTS_QUERY, SETTINGS_QUERY } from "@/sanity/lib/queries";
@@ -79,12 +80,10 @@ export default async function OurWorkPage() {
               </p>
               <Link
                 href="/contact"
-                className="group mt-8 inline-flex h-12 items-center gap-3 bg-foreground px-6 text-sm tracking-wide text-background"
+                className={buttonVariants({ variant: "ink", className: "mt-8" })}
               >
                 Start a project
-                <span aria-hidden className="transition-transform duration-500 ease-editorial group-hover:translate-x-1">
-                  →
-                </span>
+                <ButtonArrow />
               </Link>
             </div>
           </FadeIn>

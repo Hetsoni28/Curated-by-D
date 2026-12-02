@@ -22,7 +22,8 @@ export function RevealText({
 }) {
   const words = text.split(" ");
   return (
-    <Tag className={className} aria-label={text}>
+    <Tag className={className}>
+      <span className="sr-only">{text}</span>
       <motion.span
         aria-hidden
         className="inline"

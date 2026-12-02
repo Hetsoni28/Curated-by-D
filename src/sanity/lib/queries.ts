@@ -1,6 +1,7 @@
 import { defineQuery } from "next-sanity";
 
-const image = `{..., asset, alt}`;
+/** Image fields: asset ref + crop/hotspot, alt text and Sanity's blurred preview (LQIP). */
+const image = `{..., alt, "lqip": asset->metadata.lqip}`;
 
 /** Fields shared by every project card. */
 const projectCard = `
@@ -36,7 +37,11 @@ export const CATEGORIES_QUERY = defineQuery(`*[_type == "category"] | order(orde
 
 /** Featured projects first, then newest. */
 export const PROJECTS_QUERY = defineQuery(`*[_type == "project" && defined(slug.current)]
-  | order(featured desc, completedAt desc, _createdAt desc){${projectCard}}`);
+  | order(featured desc, completedAt desc, _createdAt desc){
+    ${projectCard},
+    // URL only (a few bytes); the file loads when Play is pressed.
+    "video": video.asset->{url, mimeType}
+  }`);
 
 export const FEATURED_PROJECTS_QUERY = defineQuery(`*[_type == "project" && featured == true && defined(slug.current)]
   | order(completedAt desc, _createdAt desc)[0...6]{${projectCard}}`);
