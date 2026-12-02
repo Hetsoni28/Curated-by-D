@@ -1,26 +1,213 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-ui);
+  --font-serif: var(--font-source-serif);
+  --color-midnight: var(--brand-midnight);
+  --color-ivory: var(--brand-ivory);
+  --color-gold: var(--brand-gold);
+  --font-heading: var(--font-source-serif);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Brand palette (locked) */
+  --brand-midnight: #08090b; /* Midnight Black */
+  --brand-ivory: #f5f3ef; /* Pure White */
+  --brand-gold: #ffc900; /* Vibrant Golden Yellow, use with midnight text only */
+
+  --background: var(--brand-ivory);
+  --foreground: var(--brand-midnight);
+  --card: #fbfaf7;
+  --card-foreground: var(--brand-midnight);
+  --popover: #fbfaf7;
+  --popover-foreground: var(--brand-midnight);
+  --primary: var(--brand-midnight);
+  --primary-foreground: var(--brand-ivory);
+  --secondary: color-mix(in oklab, var(--brand-midnight) 6%, var(--brand-ivory));
+  --secondary-foreground: var(--brand-midnight);
+  --muted: color-mix(in oklab, var(--brand-midnight) 6%, var(--brand-ivory));
+  --muted-foreground: color-mix(in oklab, var(--brand-midnight) 62%, var(--brand-ivory));
+  --accent: var(--brand-gold);
+  --accent-foreground: var(--brand-midnight);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: color-mix(in oklab, var(--brand-midnight) 12%, var(--brand-ivory));
+  --input: color-mix(in oklab, var(--brand-midnight) 16%, var(--brand-ivory));
+  --ring: var(--brand-gold);
+  --chart-1: var(--brand-gold);
+  --chart-2: var(--brand-midnight);
+  --chart-3: color-mix(in oklab, var(--brand-gold) 55%, var(--brand-midnight));
+  --chart-4: color-mix(in oklab, var(--brand-midnight) 45%, var(--brand-ivory));
+  --chart-5: color-mix(in oklab, var(--brand-gold) 45%, var(--brand-ivory));
+  --radius: 0.75rem;
+  --sidebar: var(--brand-ivory);
+  --sidebar-foreground: var(--brand-midnight);
+  --sidebar-primary: var(--brand-midnight);
+  --sidebar-primary-foreground: var(--brand-ivory);
+  --sidebar-accent: var(--brand-gold);
+  --sidebar-accent-foreground: var(--brand-midnight);
+  --sidebar-border: color-mix(in oklab, var(--brand-midnight) 12%, var(--brand-ivory));
+  --sidebar-ring: var(--brand-gold);
+}
+
+/* Dark sections or a dark theme: add class="dark" to any wrapper. */
+.dark {
+  --background: var(--brand-midnight);
+  --foreground: var(--brand-ivory);
+  --card: #121316;
+  --card-foreground: var(--brand-ivory);
+  --popover: #121316;
+  --popover-foreground: var(--brand-ivory);
+  --primary: var(--brand-gold);
+  --primary-foreground: var(--brand-midnight);
+  --secondary: color-mix(in oklab, var(--brand-ivory) 10%, var(--brand-midnight));
+  --secondary-foreground: var(--brand-ivory);
+  --muted: color-mix(in oklab, var(--brand-ivory) 10%, var(--brand-midnight));
+  --muted-foreground: color-mix(in oklab, var(--brand-ivory) 65%, var(--brand-midnight));
+  --accent: var(--brand-gold);
+  --accent-foreground: var(--brand-midnight);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: color-mix(in oklab, var(--brand-ivory) 12%, var(--brand-midnight));
+  --input: color-mix(in oklab, var(--brand-ivory) 16%, var(--brand-midnight));
+  --ring: var(--brand-gold);
+  --sidebar: var(--brand-midnight);
+  --sidebar-foreground: var(--brand-ivory);
+  --sidebar-primary: var(--brand-gold);
+  --sidebar-primary-foreground: var(--brand-midnight);
+  --sidebar-accent: color-mix(in oklab, var(--brand-ivory) 10%, var(--brand-midnight));
+  --sidebar-accent-foreground: var(--brand-ivory);
+  --sidebar-border: color-mix(in oklab, var(--brand-ivory) 12%, var(--brand-midnight));
+  --sidebar-ring: var(--brand-gold);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "ss01", "kern";
+  }
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: var(--font-source-serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--brand-gold);
+    color: var(--brand-midnight);
+  }
+}
+/* Small uppercase label, letter-spaced like the palette swatches. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Page gutter + max width used by every section. */
+@utility container-site {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant md {
+    padding-inline: 2.5rem;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Short rule, as under each colour name in the palette. */
+@utility rule {
+  display: block;
+  width: 2.75rem;
+  height: 1.5px;
+  background: currentColor;
+}
+
+/* Fine film grain over dark, cinematic surfaces. */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain-shift 1s steps(4) infinite;
+  }
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after { animation: none; }
+}
+
+
+/* Welcome intro: hidden before paint for visitors who've already seen it. */
+[data-intro-seen] .cbd-intro {
+  display: none;
 }

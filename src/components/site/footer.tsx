@@ -1,0 +1,104 @@
+import { cacheLife } from "next/cache";
+import Link from "next/link";
+
+import type { Settings } from "@/sanity/types";
+
+import { NAV } from "./nav";
+
+async function currentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function Footer({ settings }: { settings: Settings }) {
+  const title = settings?.title ?? "Curated by D";
+  const socials = settings?.socialLinks?.filter((s) => s.url) ?? [];
+  const year = await currentYear();
+
+  return (
+    <footer className="dark bg-background text-foreground">
+      <div className="container-site pt-20 pb-10 md:pt-28">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <p className="label text-muted-foreground">Start a project</p>
+            {settings?.email ? (
+              <a
+                href={`mailto:${settings.email}`}
+                className="mt-5 inline-block font-serif text-3xl break-all decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
+              >
+                {settings.email}
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                className="mt-5 inline-block font-serif text-3xl decoration-gold decoration-1 underline-offset-[0.2em] hover:underline md:text-5xl"
+              >
+                Get in touch
+              </Link>
+            )}
+          </div>
+
+          <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
+            <p className="label text-muted-foreground">Pages</p>
+            <ul className="mt-5 space-y-2.5">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm transition-colors hover:text-gold">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {socials.length > 0 && (
+            <div className="md:col-span-2">
+              <p className="label text-muted-foreground">Follow</p>
+              <ul className="mt-5 space-y-2.5">
+                {socials.map((s, i) => (
+                  <li key={s._key ?? i}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-sm transition-colors hover:text-gold"
+                    >
+                      {s.platform ?? s.url}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <p
+          aria-hidden
+          className="mt-24 font-serif text-[clamp(3.5rem,15vw,15rem)] leading-[0.85] tracking-[-0.04em] select-none"
+        >
+          {title}
+        </p>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {title}
+            {settings?.address && <span className="sm:hidden"> · {settings.address}</span>}
+          </p>
+          {settings?.address && <p className="hidden sm:block">{settings.address}</p>}
+          <p>
+            Design &amp; development by{" "}
+            <a
+              href="https://www.hntech.in/"
+              target="_blank"
+              rel="noopener"
+              className="text-foreground decoration-gold underline-offset-4 transition-colors hover:text-gold hover:underline"
+            >
+              HN Tech
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,9 @@
+{"_id":"category-videography","_type":"category","title":"Videography","slug":{"_type":"slug","current":"videography"},"order":1}
+{"_id":"category-photography","_type":"category","title":"Photography","slug":{"_type":"slug","current":"photography"},"order":2}
+{"_id":"category-reel-editing","_type":"category","title":"Reel Editing","slug":{"_type":"slug","current":"reel-editing"},"order":3}
+{"_id":"category-brand-identity","_type":"category","title":"Brand Identity","slug":{"_type":"slug","current":"brand-identity"},"order":4}
+{"_id":"category-cinematic-storytelling","_type":"category","title":"Cinematic Storytelling","slug":{"_type":"slug","current":"cinematic-storytelling"},"order":5}
+{"_id":"category-brand-and-commercial-content","_type":"category","title":"Brand & Commercial Content","slug":{"_type":"slug","current":"brand-and-commercial-content"},"order":6}
+{"_id":"category-sports-and-events","_type":"category","title":"Sports & Events","slug":{"_type":"slug","current":"sports-and-events"},"order":7}
+{"_id":"category-weddings-and-lifestyle","_type":"category","title":"Weddings & Lifestyle","slug":{"_type":"slug","current":"weddings-and-lifestyle"},"order":8}
+{"_id":"category-social-media-reels","_type":"category","title":"Social Media Reels","slug":{"_type":"slug","current":"social-media-reels"},"order":9}
