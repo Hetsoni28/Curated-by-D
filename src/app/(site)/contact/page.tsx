@@ -15,7 +15,7 @@ import { Faq } from "./faq";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Start a project with Curated by D. Based in Ahmedabad, Gujarat and available across India.",
+    "Start a project with CURATEDBY.D. Based in Ahmedabad, Gujarat and available across India.",
   path: "/contact",
 });
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { SanityImage } from "@/components/sanity/sanity-image";
@@ -8,13 +9,14 @@ import type { SanityImg, VideoAsset } from "@/sanity/types";
 
 import { FilmBackdrop, Letterbox } from "./film-backdrop";
 import { INTRO_KEY } from "./intro-bootstrap";
+import { Wordmark } from "@/components/site/wordmark";
 
 /*
  * "The Cut" — the welcome intro, told as an edit.
  *
  * play   → a timeline builds (V1 clips, A1 waveform) and a gold playhead scrubs
  *          across; at every clip boundary the viewer hard-cuts to the next word
- * brand  → the playhead reaches the end: the viewer cuts to "Curated by D"
+ * brand  → the playhead reaches the end: the viewer cuts to the brand name
  * open   → a razor line slices the frame down the middle and the halves part
  * done   → the overlay is removed
  */
@@ -183,8 +185,6 @@ export function WelcomeIntro({
   const contentKey = seen || phase === "open" || phase === "done" ? "after" : "before";
   const opening = phase === "open";
   const last = cuts.length - 1;
-  const brandHead = brand.replace(/\s*\S+$/, "");
-  const brandTail = brand.split(" ").pop();
 
   return (
     <>
@@ -252,11 +252,30 @@ export function WelcomeIntro({
                     exit={{ opacity: 0 }}
                     transition={{ opacity: { duration: 0 }, scale: { duration: 0.9, ease: EASE } }}
                   >
+                    <motion.div
+                      className="mx-auto mb-7 w-fit"
+                      initial={{ opacity: 0, scale: 0.8, rotate: -20 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      transition={{ duration: 0.8, ease: EASE }}
+                    >
+                      <Image
+                        src="/brand/mark.webp"
+                        alt=""
+                        width={112}
+                        height={112}
+                        priority
+                        className="size-20 rounded-full shadow-[0_0_60px_rgb(255_201_0/0.25)] md:size-28"
+                      />
+                    </motion.div>
                     <p className="text-[0.6875rem] font-medium tracking-[0.32em] text-ivory/55 uppercase">
                       Shot &amp; edited by {director}
                     </p>
-                    <p className="mt-5 font-serif text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
-                      {brandHead} <span className="text-gold italic">{brandTail}</span>
+                    <p className="mt-6">
+                      <Wordmark
+                        name={brand}
+                        goldTail
+                        className="text-[clamp(2rem,8.5vw,7.5rem)] leading-none tracking-[0.08em]"
+                      />
                     </p>
                   </motion.div>
                 ) : cut >= 0 ? (

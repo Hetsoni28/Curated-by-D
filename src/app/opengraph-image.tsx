@@ -23,11 +23,13 @@ const GOLD = "#FFC900";
 const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
 
 export default async function Image() {
-  const [serif, serifItalic, sans] = await Promise.all([
+  const [serif, serifItalic, sans, mark] = await Promise.all([
     font("SourceSerif4-Display.ttf"),
     font("SourceSerif4-Display-Italic.ttf"),
     font("SchibstedGrotesk-Medium.ttf"),
+    readFile(join(process.cwd(), "src/app/icon.png")),
   ]);
+  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
 
   const label = {
     fontFamily: "Schibsted Grotesk",
@@ -68,8 +70,11 @@ export default async function Image() {
         {/* Tagline */}
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "center", marginBottom: 30 }}>
-            <div style={{ width: 52, height: 2, backgroundColor: GOLD, marginRight: 20 }} />
-            <span style={{ ...label, letterSpacing: "0.34em" }}>Curated by D</span>
+            {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+            <img src={markSrc} width={64} height={64} style={{ borderRadius: 64, marginRight: 22 }} />
+            <span style={{ ...label, fontSize: 20, letterSpacing: "0.3em" }}>
+              CURATEDBY<span style={{ color: GOLD }}>.D</span>
+            </span>
           </div>
           <div
             style={{

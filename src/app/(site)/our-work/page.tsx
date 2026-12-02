@@ -14,7 +14,7 @@ import { WorkGrid, WorkGridFromURL } from "./work-grid";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Work",
-  description: "Completed projects: films, reels and photography by Curated by D.",
+  description: "Completed projects: films, reels and photography by CURATEDBY.D.",
   path: "/our-work",
 });
 

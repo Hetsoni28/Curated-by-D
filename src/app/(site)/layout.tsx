@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     sanityFetch<Settings>({ query: SETTINGS_QUERY }),
     sanityFetch<Profile>({ query: PROFILE_QUERY }),
   ]);
-  const title = settings?.title ?? "Curated by D";
+  const title = settings?.title ?? "CURATEDBY.D";
   const contact = {
     email: settings?.email,
     phone: settings?.phone,

@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { BrandMark } from "./brand-mark";
+import { Wordmark } from "./wordmark";
 import { MenuIcon, type MenuContact, MobileMenu } from "./mobile-menu";
 import { isActive, NAV } from "./nav";
 
@@ -104,12 +106,13 @@ export function Header({ title, contact = {} }: { title: string; contact?: MenuC
         <Link
           href="/"
           className={cn(
-            "relative z-50 font-serif text-xl tracking-tight transition-colors duration-500 md:text-[1.375rem]",
+            "relative z-50 flex items-center gap-3 transition-colors duration-500",
             open && "text-ivory",
           )}
           aria-label={`${title}, home`}
         >
-          {title}
+          <BrandMark size={40} priority className="size-9 md:size-10" />
+          <Wordmark name={title} goldTail className="text-[0.9rem] tracking-[0.2em] md:text-[0.95rem]" />
         </Link>
 
         <nav aria-label="Main" className="hidden md:block">
@@ -172,8 +175,9 @@ export function HeaderFallback({ title }: { title: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-transparent bg-background">
       <div className="container-site flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="font-serif text-xl tracking-tight md:text-[1.375rem]">
-          {title}
+        <Link href="/" className="flex items-center gap-3">
+          <BrandMark size={40} priority className="size-9 md:size-10" />
+          <Wordmark name={title} goldTail className="text-[0.9rem] tracking-[0.2em] md:text-[0.95rem]" />
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-9">

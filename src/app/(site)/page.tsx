@@ -46,7 +46,7 @@ export default async function HomePage() {
   return (
     <>
       <WelcomeIntro
-        brand={settings?.title ?? "Curated by D"}
+        brand={settings?.title ?? "CURATEDBY.D"}
         director={profile?.name ?? "Dhruv"}
         tagline={settings?.heroHeading ?? "Every Frame Tells a Story."}
         location={profile?.location}
@@ -54,7 +54,7 @@ export default async function HomePage() {
         backgroundVideo={settings?.introVideo}
       >
         <Hero
-          brand={settings?.title ?? "Curated by D"}
+          brand={settings?.title ?? "CURATEDBY.D"}
           tagline={settings?.heroHeading ?? "Every Frame Tells a Story."}
           subheading={settings?.heroSubheading}
           disciplines="Photography / Videography / Editing"

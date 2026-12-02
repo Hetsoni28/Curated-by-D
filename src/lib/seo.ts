@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-export const SITE_NAME = "Curated by D";
+export const SITE_NAME = "CURATEDBY.D";
 export const SITE_TITLE = `${SITE_NAME} · Every Frame Tells a Story`;
 export const SITE_DESCRIPTION =
   "Every frame tells a story. Photography, videography and reel editing by Dhruv, based in Ahmedabad and available across India.";
 
 export const SITE_IMAGE_ALT =
-  "Curated by D: Every Frame Tells a Story. Photography, videography and editing by Dhruv.";
+  "CURATEDBY.D: Every Frame Tells a Story. Photography, videography and editing by Dhruv.";
 
 const sharedOpenGraph = { type: "website", siteName: SITE_NAME, locale: "en_IN" } as const;
 

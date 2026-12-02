@@ -14,8 +14,8 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
         className="flex min-h-screen flex-col justify-center bg-background px-6 text-foreground antialiased md:px-10"
         style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
       >
-        <title>Something went wrong · Curated by D</title>
-        <p className="label text-muted-foreground">Curated by D</p>
+        <title>Something went wrong · CURATEDBY.D</title>
+        <p className="label text-muted-foreground">CURATEDBY.D</p>
         <h1
           className="mt-8 max-w-[13ch] text-[clamp(2.75rem,8vw,7rem)] leading-[0.95]"
           style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}

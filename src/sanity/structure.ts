@@ -16,7 +16,7 @@ const singleton = (S: StructureBuilder, type: string, title: string, icon: typeo
 
 export const structure: StructureResolver = (S) =>
   S.list()
-    .title("Curated by D: Content Dashboard")
+    .title("CURATEDBY.D: Content Dashboard")
     .items([
       S.listItem()
         .title("Categories")

@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Dhruv" }],
   creator: "Dhruv",
   keywords: [
+    "CURATEDBY.D",
     "Curated by D",
     "videographer Ahmedabad",
     "photographer Ahmedabad",

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Sanity Studio config ("Curated by D"), mounted at /studio
+ * Sanity Studio config ("CURATEDBY.D"), mounted at /studio
  * (src/app/studio/[[...tool]]/page.tsx).
  */
 import { visionTool } from "@sanity/vision";
@@ -16,7 +16,7 @@ const SINGLETON_ACTIONS = new Set(["publish", "discardChanges", "restore"]);
 
 export default defineConfig({
   name: "curated-by-d",
-  title: "Curated by D",
+  title: "CURATEDBY.D",
   basePath: "/studio",
   projectId,
   dataset,

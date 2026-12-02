@@ -19,7 +19,7 @@ export const siteSettingsType = defineType({
       name: "title",
       type: "string",
       group: "general",
-      initialValue: "Curated by D",
+      initialValue: "CURATEDBY.D",
       validation: (r) => r.required(),
     }),
     defineField({ name: "description", type: "text", rows: 3, group: "general" }),

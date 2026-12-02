@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/our-work/[slug]">
     title: project.title,
     description:
       project.summary ??
-      [project.categories?.[0]?.title, project.client && `for ${project.client}`, "by Curated by D"]
+      [project.categories?.[0]?.title, project.client && `for ${project.client}`, "by CURATEDBY.D"]
         .filter(Boolean)
         .join(" "),
     path: `/our-work/${project.slug}`,

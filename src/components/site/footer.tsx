@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import type { Settings } from "@/sanity/types";
 
+import { BrandMark } from "./brand-mark";
 import { NAV } from "./nav";
+import { Wordmark } from "./wordmark";
 
 async function currentYear() {
   "use cache";
@@ -12,7 +14,7 @@ async function currentYear() {
 }
 
 export async function Footer({ settings }: { settings: Settings }) {
-  const title = settings?.title ?? "Curated by D";
+  const title = settings?.title ?? "CURATEDBY.D";
   const socials = settings?.socialLinks?.filter((s) => s.url) ?? [];
   const year = await currentYear();
 
@@ -73,12 +75,10 @@ export async function Footer({ settings }: { settings: Settings }) {
           )}
         </div>
 
-        <p
-          aria-hidden
-          className="mt-24 font-serif text-[clamp(3.5rem,15vw,15rem)] leading-[0.85] tracking-[-0.04em] select-none"
-        >
-          {title}
-        </p>
+        <div aria-hidden className="mt-24 flex items-center gap-[3vw] select-none">
+          <BrandMark size={240} className="size-[clamp(3rem,10vw,10rem)]" />
+          <Wordmark name={title} goldTail className="text-[clamp(1.75rem,7.6vw,8.5rem)] leading-none tracking-[0.06em]" />
+        </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>

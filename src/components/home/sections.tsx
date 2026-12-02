@@ -205,7 +205,7 @@ export function CreditsSection({
       </div>
 
       {logos && logos.some((l) => l.logo?.url) && (
-        <ul className="mx-auto mt-16 flex max-w-4xl flex-wrap items-center justify-center gap-x-16 gap-y-10 md:mt-20 md:gap-x-24">
+        <ul className="mx-auto mt-16 flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-8 md:mt-20 md:gap-x-14 lg:flex-nowrap">
           {logos
             .filter((l) => l.logo?.url)
             .map((l, i) => (
@@ -224,7 +224,7 @@ export function CreditsSection({
                       width={l.logo!.width}
                       height={l.logo!.height}
                       loading="lazy"
-                      className="h-14 w-auto md:h-20"
+                      className="h-[4.5rem] w-auto md:h-24 lg:h-28"
                     />
                   </a>
                 </FadeIn>
